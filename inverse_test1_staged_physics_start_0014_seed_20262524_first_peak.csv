@@ -1,3 +1,0 @@
-k_start,seed,stage,reference_peak_time_min,predicted_peak_time_min,signed_peak_timing_error_min,reference_peak_mg_dL,predicted_peak_mg_dL,signed_peak_height_error_mg_dL,predicted_peak_at_edge
-0.014,20262524,after-adam,325.0,330.0,5.0,187.37762772601062,125.85478515625,-61.52284256976061,False
-0.014,20262524,after-lbfgs,325.0,330.0,5.0,187.37762772601062,141.589921875,-45.78770585101063,False

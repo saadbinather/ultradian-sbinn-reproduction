@@ -37,13 +37,17 @@ The nominal k is 0.0083 min⁻¹. The 150k results cover **two starts with one s
 
 See [all nine publication figures, eight IEEE tables, and slide mapping](presentation_assets/README.md). The current native presentation has 22 slides; its asset guide uses the verified current order.
 
+## Presentation
+
+The final research presentation is available as [SBINN Ultradian Glucose on Google Slides](https://docs.google.com/presentation/d/1x-WQgCCrD1H7hXc2GbQJTxNzuQOw6qV_w9OiUbDlNO4/edit?usp=sharing).
+
 ## Repository contents
 
 - [ultradian_sbinn.ipynb](ultradian_sbinn.ipynb): full experiment history, figures, code cells, and saved outputs.
 - [Synthetic observations](ultradian_glucose_observations_seed20261121.csv): the generated glucose CSV used in inverse experiments.
 - Root-level Python scripts: experiment implementations, diagnostics, and continuation code. They retain original relative paths so the saved notebook and scripts work from the repository root.
-- Root-level CSV and JSON files: exact run summaries, per-state metrics, parameter errors, and design records.
-- Root-level NPZ and selected PT files: saved trajectories and the seed-20262522 authors-style checkpoint chain, including full model/Adam state at 150k for both starts. Checkpoints from unrelated diagnostics are omitted to keep the release manageable.
+- Root-level CSV and JSON files: experiment summaries, parameter errors, and design records.
+- Root-level NPZ and selected PT files: key trajectories plus the 100k source and 150k final model/Adam checkpoints for both starts. Intermediate and unrelated checkpoints are omitted to keep the release focused.
 - [presentation_assets](presentation_assets/README.md): reproducible, evaluation-only figure/table builders; vector PDFs, 300-DPI PNGs, LaTeX tables, and a minimal IEEEtran document.
 
 ## Setup

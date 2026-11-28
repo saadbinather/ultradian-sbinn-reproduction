@@ -7,6 +7,15 @@ __pycache__/
 *.tmp
 *.bak*
 *.zip
+*.pptx
+*.aux
+*.xdv
+*.synctex.gz
+*.pt
+!inverse_test1_author_100k_adam_start_0004_seed_20262522_step_100000.pt
+!inverse_test1_author_100k_adam_start_0014_seed_20262522_step_100000.pt
+!inverse_test1_author_150k_adam_start_0004_seed_20262522_step_150000.pt
+!inverse_test1_author_150k_adam_start_0014_seed_20262522_step_150000.pt
 presentation_assets/contact_sheet.png
 
 presentation_assets/main.log

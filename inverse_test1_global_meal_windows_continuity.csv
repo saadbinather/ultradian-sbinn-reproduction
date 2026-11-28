@@ -1,7 +1,0 @@
-method,seed,max_initial_abs_raw,max_window_join_abs_raw,max_window_join_glucose_mg_dL,join_count
-global,20262522,0.0,0.0,0.0,0
-global,20262523,0.0,0.0,0.0,0
-global,20262524,0.0,0.0,0.0,0
-meal-aligned,20262522,0.0,0.001953125,1.953125e-05,61
-meal-aligned,20262523,0.0,0.0009765625,9.765625e-06,61
-meal-aligned,20262524,0.0,0.0009765625,9.765625e-06,61
