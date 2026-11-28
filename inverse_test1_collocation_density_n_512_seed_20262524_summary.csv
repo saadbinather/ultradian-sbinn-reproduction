@@ -1,3 +1,0 @@
-collocation_count,seed,stage,k,train_count,held_count,dense_residual_count,adam_warm_steps,adam_second_steps,lbfgs_closure_calls,lbfgs_budget_only_calls,total_training_loss,glucose_training_loss,ode_training_loss,direct_train_glucose_rmse_mg_dL,direct_held_glucose_rmse_mg_dL,adam_runtime_s,lbfgs_runtime_s,initial_network_hash
-512,20262524,after-adam,0.0083,288,72,1920,700,700,0,0,0.00188614206854254,0.0012625270755961537,0.0006236149929463863,3.9085255658806357,7.200678897078487,581.870483250008,0.0,
-512,20262524,after-lbfgs,0.0083,288,72,1920,700,700,700,0,0.0003207543632015586,7.778123836033046e-05,0.00024297313939314336,0.9701283095817691,4.338700205772449,581.870483250008,264.1894766249461,

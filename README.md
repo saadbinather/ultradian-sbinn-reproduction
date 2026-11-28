@@ -31,11 +31,11 @@ No patient data are used.
 
 The nominal k is 0.0083 min⁻¹. The 150k results cover **two starts with one seed**. They demonstrate one-parameter recovery on noiseless synthetic data; they do not establish recovery of all 17 parameters or robustness across seeds at this long budget. The short 17-parameter SBINN still performs much worse than SciPy-only fitting on parameter-consistent rollouts.
 
-![SciPy and best saved forward trajectory](presentation_assets/figures/01_forward_glucose.png)
+![SciPy and best saved forward trajectory](figures/01_forward_glucose.png)
 
-![Actual 150k checkpoint predictions and independent learned-k rollouts](presentation_assets/figures/07_final_glucose_150k.png)
+![Actual 150k checkpoint predictions and independent learned-k rollouts](figures/07_final_glucose_150k.png)
 
-See [all nine publication figures, eight IEEE tables, and slide mapping](presentation_assets/README.md). The current native presentation has 22 slides; its asset guide uses the verified current order.
+All nine publication figures are available in [figures/](figures/).
 
 ## Presentation
 
@@ -44,11 +44,12 @@ The final research presentation is available as [SBINN Ultradian Glucose on Goog
 ## Repository contents
 
 - [ultradian_sbinn.ipynb](ultradian_sbinn.ipynb): full experiment history, figures, code cells, and saved outputs.
-- [Synthetic observations](ultradian_glucose_observations_seed20261121.csv): the generated glucose CSV used in inverse experiments.
-- Root-level Python scripts: experiment implementations, diagnostics, and continuation code. They retain original relative paths so the saved notebook and scripts work from the repository root.
-- Root-level CSV and JSON files: experiment summaries, parameter errors, and design records.
-- Root-level NPZ and selected PT files: key trajectories plus the 100k source and 150k final model/Adam checkpoints for both starts. Intermediate and unrelated checkpoints are omitted to keep the release focused.
-- [presentation_assets](presentation_assets/README.md): reproducible, evaluation-only figure/table builders; vector PDFs, 300-DPI PNGs, LaTeX tables, and a minimal IEEEtran document.
+- [src/](src/): essential SciPy, corrected 17-parameter, authors-style inverse, continuation, dependency, and evaluation-only figure code. Notebook append utilities and redundant experimental branches are excluded.
+- [results/](results/README.md): aggregated forward/inverse summaries, synthetic observations, key trajectory arrays, experiment metadata, and four necessary 100k/150k checkpoints.
+- [figures/](figures/): nine presentation-ready figures as vector PDF and 300-DPI PNG.
+- [Synthetic observations](results/ultradian_glucose_observations_seed20261121.csv): the generated glucose CSV used in inverse experiments.
+
+The repository intentionally retains aggregated negative results: the corrected 17-parameter SBINN, fixed-k loss profile, physics balancing, collocation density, global-versus-windowed comparison, and staged-physics diagnostics. Per-seed CSVs and intermediate checkpoints are omitted because their aggregate tables and the complete notebook outputs preserve the conclusions.
 
 ## Setup
 
@@ -60,12 +61,19 @@ Tested with **Python 3.12**. From the repository root:
     python -m ipykernel install --user --name ultradian-sbinn --display-name "Python (Ultradian SBINN)"
     jupyter lab ultradian_sbinn.ipynb
 
-The notebook contains many saved experiments. Opening it does not require rerunning them. Full replay of its training sections is computationally expensive and should be done deliberately. To regenerate **figures and tables only**, using saved checkpoints and metrics:
+The notebook contains many saved experiments. Opening it does not require rerunning them. Full replay of its training sections is computationally expensive and should be done deliberately. To regenerate the figures only, using saved checkpoints and metrics:
 
-    python presentation_assets/build_assets.py
-    python presentation_assets/build_tables.py
+    python -m src.build_figures
 
-The first command performs read-only model inference and SciPy evaluation of learned k; neither command optimizes parameters or trains a network. Raw checkpoint files should be loaded only from trusted sources.
+This command performs read-only model inference and SciPy evaluation of learned k; it does not optimize parameters or train a network. Raw checkpoint files should be loaded only from trusted sources.
+
+Useful implementation entry points are:
+
+    python -m src.scipy_test1_inverse_diagnostic --help
+    python -m src.inverse_test1_author_recipe --help
+    python -m src.inverse_test1_author_150k_adam --help
+
+The continuation scripts are retained with their transitive dependencies so the saved training lineage remains inspectable. They are computationally expensive and are not run during repository validation.
 
 ## Reproducibility and limitations
 

@@ -11,11 +11,34 @@ __pycache__/
 *.aux
 *.xdv
 *.synctex.gz
-*.pt
-!inverse_test1_author_100k_adam_start_0004_seed_20262522_step_100000.pt
-!inverse_test1_author_100k_adam_start_0014_seed_20262522_step_100000.pt
-!inverse_test1_author_150k_adam_start_0004_seed_20262522_step_150000.pt
-!inverse_test1_author_150k_adam_start_0014_seed_20262522_step_150000.pt
-presentation_assets/contact_sheet.png
 
-presentation_assets/main.log
+# Generated experiment artifacts retained locally, not in the public release
+append_*_notebook.py
+*_seed_*_summary.csv
+*_step_*_metrics.csv
+*_step_*_dense_residuals.csv
+*_step_*_curves.npz
+*_dense_residuals.csv
+*_state_metrics.csv
+*_peak_metrics.csv
+*_continuity.csv
+*_first_peak.csv
+*_contributions.csv
+*_comparison.csv
+*_winners.csv
+*_gradient_check.json
+*_weights.json
+*_winners.json
+*_design.json
+!results/metadata/inverse_test1_author_recipe_design.json
+!results/metadata/inverse_test1_author_150k_adam_design.json
+
+# Model checkpoints: retain only the four explicitly allow-listed files
+*.pt
+!results/checkpoints/inverse_test1_author_100k_adam_start_0004_seed_20262522_step_100000.pt
+!results/checkpoints/inverse_test1_author_100k_adam_start_0014_seed_20262522_step_100000.pt
+!results/checkpoints/inverse_test1_author_150k_adam_start_0004_seed_20262522_step_150000.pt
+!results/checkpoints/inverse_test1_author_150k_adam_start_0014_seed_20262522_step_150000.pt
+
+presentation_assets/
+repository_cleanup_backup_*/
