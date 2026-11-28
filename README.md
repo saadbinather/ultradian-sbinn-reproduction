@@ -4,6 +4,8 @@ This reproduction study investigates whether a systems biology informed neural n
 
 The project reproduces a research assignment based on [Yazdani et al. (2020)](https://doi.org/10.1371/journal.pcbi.1007575). It uses synthetic data and does not constitute clinical validation.
 
+**[Open the complete research presentation on Google Slides](https://docs.google.com/presentation/d/1x-WQgCCrD1H7hXc2GbQJTxNzuQOw6qV_w9OiUbDlNO4/edit?usp=sharing)**
+
 ## Experimental setup
 
 | Configuration | Value |
@@ -19,6 +21,13 @@ The project reproduces a research assignment based on [Yazdani et al. (2020)](ht
 | 17-parameter diagnostic | Estimates the remaining Table 5 parameters |
 | Controlled inverse experiment | Estimates only k; the other 16 biological parameters remain fixed at synthetic truth |
 
+### Evaluation principle
+
+The inverse experiments report two distinct quantities:
+
+- **Direct SBINN error:** glucose predicted by the neural network at the held-out observation times.
+- **No-refit SciPy rollout error:** glucose produced by a fresh ODE solution using the learned parameters. This tests parameter recovery independently of the network trajectory.
+
 ## Key results
 
 | Experiment | Direct neural-network result | Independent SciPy result | Conditions |
@@ -31,7 +40,46 @@ The project reproduces a research assignment based on [Yazdani et al. (2020)](ht
 
 The nominal meal decay rate is k = 0.0083 min⁻¹. The 150k results cover two initializations with one seed. They demonstrate one-parameter recovery on noiseless synthetic data; they do not establish recovery of all 17 parameters or robustness across seeds at this training budget.
 
-[View the research presentation on Google Slides](https://docs.google.com/presentation/d/1x-WQgCCrD1H7hXc2GbQJTxNzuQOw6qV_w9OiUbDlNO4/edit?usp=sharing).
+### Forward progression
+
+| Forward representation | Full-curve glucose RMSE (mg/dL) | Evidence |
+|---|---:|---|
+| Global network | 48.47 | Early single-run pilot; unmatched budget |
+| Meal-interval windows | 20.26 | Early single-run pilot; unmatched budget |
+| 30-minute windows | 13.95 | Early single-run pilot; unmatched budget |
+| Meal-aligned split | 11.50 ± 1.26 | Three seeds; 15,360 ODE points; 42,000 Adam updates |
+| 2× glucose ODE weighting | 9.68 ± 0.67 | Three seeds; same points, boundaries, and update budget |
+| Targeted 8× weighting | **8.31 ± 0.60** | Three seeds; exploratory post-diagnostic intervention |
+
+### Corrected 17-parameter inverse diagnostic
+
+| Start | Direct held-out RMSE (mg/dL) | No-refit SciPy held-out RMSE (mg/dL) |
+|---:|---:|---:|
+| 1 | 8.292 | 24.611 |
+| 2 | 6.337 | 12.036 |
+| 3 | 4.566 | 8.811 |
+| SciPy-only 17-parameter fit | — | ≈0.0061 |
+
+The corrected SBINN used three starts, one network seed, 700 warm-up plus 700 joint Adam updates, the same 288/72 split, and trainable C5 in both the PyTorch right-hand side and independent rollout. The low direct error did not imply parameter-consistent ODE dynamics.
+
+### Authors-style k-only recovery
+
+| Initial k | Joint Adam steps | Learned k (min⁻¹) | Absolute error | Direct held-out RMSE (mg/dL) | No-refit SciPy RMSE (mg/dL) |
+|---:|---:|---:|---:|---:|---:|
+| 0.004 | 700 | 0.00360723 | 56.54% | 1.712 | 10.045 |
+| 0.004 | 5,000 | 0.00598470 | 27.90% | 2.700 | 4.527 |
+| 0.004 | 20,000 | 0.00697564 | 15.96% | 0.368 | 2.517 |
+| 0.004 | 50,000 | 0.00735073 | 11.44% | 0.169 | 1.793 |
+| 0.004 | 100,000 | 0.00798826 | 3.76% | 0.096 | 0.585 |
+| 0.004 | **150,000** | **0.00829612** | **0.047%** | **0.0969** | **0.0082** |
+| 0.014 | 700 | 0.01330448 | 60.29% | 1.525 | 10.083 |
+| 0.014 | 5,000 | 0.00669453 | 19.34% | 2.413 | 3.071 |
+| 0.014 | 20,000 | 0.00695768 | 16.17% | 0.251 | 2.552 |
+| 0.014 | 50,000 | 0.00730710 | 11.96% | 0.338 | 1.876 |
+| 0.014 | 100,000 | 0.00798219 | 3.83% | 0.135 | 0.596 |
+| 0.014 | **150,000** | **0.00827964** | **0.245%** | **0.0543** | **0.0366** |
+
+These runs use seed 20262522, 700 glucose-only warm-up updates, 1,800 ODE collocation points, the known initial state only, sine time features, a three-hidden-layer Swish network, and full Adam-state continuation. The other 16 biological parameters remain fixed at truth.
 
 ## Visual results
 
@@ -41,13 +89,43 @@ SciPy ground truth and the best saved targeted forward SBINN trajectory.
 
 ![SciPy and best saved forward trajectory](figures/01_forward_glucose.png)
 
+### First-meal peak
+
+The 300–420 min region highlights the remaining forward timing and peak-height mismatch.
+
+![First-meal glucose peak](figures/02_first_meal_zoom.png)
+
+### Forward method comparison
+
+Early single-run pilots and later three-seed interventions are visually separated because their budgets are not all matched.
+
+![Forward RMSE comparison](figures/03_forward_improvement.png)
+
+### Parameter convergence
+
+![Learned k against Adam steps](figures/04_k_convergence.png)
+
+![Absolute k percentage error](figures/05_k_percent_error.png)
+
+### Independent solver validation
+
+The no-refit SciPy rollout error measures whether the learned k reproduces the observed dynamics through the governing ODE.
+
+![Independent SciPy rollout convergence](figures/06_rollout_convergence.png)
+
 ### Final k-only inverse trajectories
 
 Ground truth, direct predictions from the actual 150k SBINN checkpoints, and independent no-refit SciPy rollouts using each learned k.
 
 ![Actual 150k checkpoint predictions and independent learned-k rollouts](figures/07_final_glucose_150k.png)
 
-All nine publication figures are available in [figures/](figures/).
+### Full inverse and optimization diagnostics
+
+![Corrected 17-parameter inverse comparison](figures/08_inverse_17_parameter.png)
+
+The final diagnostic panel compares collocation density, physics-loss balancing, and global versus meal-aligned windowed models. Each panel identifies its experimental setting; incompatible budgets are not pooled.
+
+![Inverse diagnostic experiments](figures/09_inverse_diagnostics.png)
 
 ## Repository structure
 
