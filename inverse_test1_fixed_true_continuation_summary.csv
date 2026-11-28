@@ -1,0 +1,4 @@
+method,seed,original_warm_epochs,original_joint_epochs,added_gradient_evaluations,lbfgs_closure_calls,train_count,held_count,training_collocation_count,dense_residual_count,direct_train_glucose_rmse_mg_dL,direct_held_glucose_rmse_mg_dL,replay_max_raw_state_difference,continuation_runtime_s
+fixed-true-1400,20262522,700,700,0,0,288,72,512,1920,4.050355348624488,7.287185692294111,0.0,0.0
+extra-lbfgs,20262522,700,700,700,700,288,72,512,1920,0.9992097418385458,4.177306382299809,0.0,166.61414162500296
+extra-adam,20262522,700,700,700,0,288,72,512,1920,4.534102094501765,6.852047660561695,0.0,161.67307545791846

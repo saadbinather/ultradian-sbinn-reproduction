@@ -1,0 +1,2 @@
+start_k,seed,mode,total_joint_adam_updates,additional_joint_adam_updates,final_k,absolute_k_error_pct,direct_held_rmse_mg_dL,scipy_rollout_held_rmse_mg_dL,train_count,held_count,collocation_count,warm_steps,learning_rate,adam_state_step,source_100k_sha256,continuation_wall_s
+0.004,20262522,initial-only,150000,50000,0.008296121843159199,0.04672478121446888,0.09692993769365331,0.008185192591298138,288,72,1800,700,0.001,150000,88904447fc4cb9c5b336a1bc2b710f6c6da03c83116424f9c74b4208e70ea86f,1314.73972637509

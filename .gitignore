@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak*
+*.zip
+presentation_assets/contact_sheet.png
+
+presentation_assets/main.log

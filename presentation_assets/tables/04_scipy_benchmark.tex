@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{SciPy-only parameter identification benchmark.}
+\label{tab:scipy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccc}
+\toprule
+Start & Train RMSE & Held RMSE & Full rollout RMSE & Fit \\
+\midrule
+1 & 0.0020 & 0.0061 & 0.0042 & 17 parameters \\
+2 & 0.0020 & 0.0061 & 0.0042 & 17 parameters \\
+3 & 0.0020 & 0.0061 & 0.0042 & 17 parameters \\
+Separate $k$ fit & --- & 0.00644 & --- & One parameter \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\parbox{0.96\linewidth}{\footnotesize Glucose errors are mg/dL. The three 17-parameter rows use the same 288/72 split, parameter bounds, fixed volumes and meals as the SBINN. The separate one-dimensional $k$ fit gives $k=0.008298820$ min$^{-1}$; its held-out RMSE is saved in the notebook, not the 17-parameter CSV.}
+\end{table*}

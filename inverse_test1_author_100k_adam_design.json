@@ -1,0 +1,51 @@
+{
+  "source": "exact 50k->100k Adam-state continuation",
+  "seed": 20262522,
+  "starts": [
+    0.004,
+    0.014
+  ],
+  "true_k": 0.0083,
+  "previous_steps": [
+    700,
+    5000,
+    10000,
+    20000,
+    30000,
+    40000,
+    50000
+  ],
+  "new_steps": [
+    60000,
+    75000,
+    100000
+  ],
+  "extra_joint_updates": 50000,
+  "final_joint_updates": 100000,
+  "source_50k_sha256": {
+    "0.004": "7e1fc8dcb7b1d7d72a4781a0b4e0beaff394aca51f994eb5379c419235e73d44",
+    "0.014": "2673bb5626bb5b760419ab73a2d7eb302c5a0a4c29906977469de73b4348124f"
+  },
+  "architecture": "unchanged sine-feature 128x3 Swish initial-only network",
+  "objective": "unchanged inverse_test1_author_recipe.author_loss",
+  "optimizer": "unchanged full-batch Adam, lr=0.001",
+  "warm_steps": 700,
+  "train_count": 288,
+  "held_count": 72,
+  "collocation_count": 1800,
+  "split_sha256": "2a1b85f593928641f54929b4806dbaed4fcc825330a3505c3ee42b70060ed10a",
+  "glucose_weight": 0.01,
+  "ode_weights": [
+    1.0,
+    1.0,
+    0.009999999776482582,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "dense_grid": "same 1920 Gauss interior times as 50k experiment",
+  "residual_definition": "RMS((dstate/dt - physical Table5 RHS)/state_scale), min^-1",
+  "plateau_rule": "|k(100k)-k(75k)|<0.0001 over final 25000 updates",
+  "held_out_policy": "post-checkpoint evaluation only; never optimization or selection",
+  "fixed_other_16_parameters": true
+}

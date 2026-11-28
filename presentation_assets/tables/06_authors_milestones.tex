@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Authors-style $k$-only training milestones before 150k updates.}
+\label{tab:milestones}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrrr}
+\toprule
+Initial $k$ & Joint Adam steps & Learned $k$ & $|k|$ error (\%) & Direct held & SciPy held \\
+\midrule
+0.004 & 700 & 0.003607 & 56.54 & 1.712 & 10.045 \\
+0.004 & 5,000 & 0.005985 & 27.90 & 2.700 & 4.527 \\
+0.004 & 10,000 & 0.006445 & 22.34 & 2.701 & 3.571 \\
+0.004 & 20,000 & 0.006976 & 15.96 & 0.368 & 2.517 \\
+0.004 & 50,000 & 0.007351 & 11.44 & 0.169 & 1.793 \\
+0.004 & 100,000 & 0.007988 & 3.76 & 0.096 & 0.585 \\
+0.014 & 700 & 0.013304 & 60.29 & 1.525 & 10.083 \\
+0.014 & 5,000 & 0.006695 & 19.34 & 2.413 & 3.071 \\
+0.014 & 10,000 & 0.006468 & 22.08 & 2.655 & 3.526 \\
+0.014 & 20,000 & 0.006958 & 16.17 & 0.251 & 2.552 \\
+0.014 & 50,000 & 0.007307 & 11.96 & 0.338 & 1.876 \\
+0.014 & 100,000 & 0.007982 & 3.83 & 0.135 & 0.596 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\parbox{0.96\linewidth}{\footnotesize Glucose RMSE columns are mg/dL; $k$ is min$^{-1}$. One seed (20262522), 700 glucose-only warm-up steps, two initializations, 16 parameters fixed. Milestones were set by update count, never by held-out accuracy.}
+\end{table*}

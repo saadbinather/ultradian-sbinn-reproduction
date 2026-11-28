@@ -1,0 +1,2 @@
+start_k,seed,mode,joint_step,warm_steps,final_k,absolute_k_error_pct,direct_train_rmse_mg_dL,direct_held_rmse_mg_dL,scipy_rollout_held_rmse_mg_dL,train_count,held_count,excluded_held_endpoint_count,collocation_count,learning_rate,adam_state_step,replay_exact_network_match,replay_max_network_abs_diff,continuation_wall_s
+0.014,20262522,initial-only,10000,700,0.006467749830335379,22.075303248971345,0.5381713783393293,2.6546856875421168,3.5259076908240763,288,72,0,1800,0.001,10000,True,0.0,379.2821613330161

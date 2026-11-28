@@ -1,0 +1,35 @@
+{
+  "source": "single exact 100k->150k Adam continuation",
+  "seed": 20262522,
+  "starts": [
+    0.004,
+    0.014
+  ],
+  "true_k": 0.0083,
+  "source_joint_step": 100000,
+  "final_joint_step": 150000,
+  "additional_updates": 50000,
+  "source_100k_sha256": {
+    "0.004": "88904447fc4cb9c5b336a1bc2b710f6c6da03c83116424f9c74b4208e70ea86f",
+    "0.014": "477121013e01cd7bb12bda103aa9d27887a2d5ffc5cedcf559b656381f83e91b"
+  },
+  "split_sha256": "2a1b85f593928641f54929b4806dbaed4fcc825330a3505c3ee42b70060ed10a",
+  "train_count": 288,
+  "held_count": 72,
+  "architecture": "unchanged sine-feature 128x3 Swish initial-only network",
+  "objective": "unchanged inverse_test1_author_recipe.author_loss",
+  "optimizer": "unchanged full-batch Adam lr=0.001",
+  "warm_steps": 700,
+  "collocation_count": 1800,
+  "glucose_weight": 0.01,
+  "ode_weights": [
+    1.0,
+    1.0,
+    0.009999999776482582,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "other_16_parameters": "fixed at truth",
+  "held_out_policy": "post-checkpoint evaluation only"
+}

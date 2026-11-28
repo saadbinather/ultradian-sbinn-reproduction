@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Corrected 17-parameter Test 1 SBINN baseline.}
+\label{tab:inverse17}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccc}
+\toprule
+Start & Direct held & No-refit rollout & $k$ error & Joint budget \\
+\midrule
+1 & 8.29 & 24.61 & 50.5\% & 700+700 Adam \\
+2 & 6.34 & 12.04 & 4.4\% & 700+700 Adam \\
+3 & 4.57 & 8.81 & 14.3\% & 700+700 Adam \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\parbox{0.96\linewidth}{\footnotesize Errors are glucose mg/dL except the absolute $k$ percentage error. Three parameter starts share seed 20262522; $C_5$ is trainable in both the network RHS and rollout. Meals and $V_p,V_i,V_g$ are fixed.}
+\end{table*}

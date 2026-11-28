@@ -1,0 +1,48 @@
+{
+  "source": "exact continuation of inverse_test1_author_long_adam.py",
+  "seed": 20262522,
+  "starts": [
+    0.004,
+    0.014
+  ],
+  "true_k": 0.0083,
+  "previous_steps": [
+    700,
+    5000,
+    10000,
+    20000
+  ],
+  "new_steps": [
+    30000,
+    40000,
+    50000
+  ],
+  "final_joint_steps": 50000,
+  "extra_joint_steps": 30000,
+  "warm_steps": 700,
+  "optimizer": "Adam, full batch, lr=0.001",
+  "architecture": "same 6-feature Swish 128x3 global initial-only network",
+  "objective": "unchanged inverse_test1_author_recipe.author_loss",
+  "train_count": 288,
+  "held_count": 72,
+  "collocation_count": 1800,
+  "independent_dense_grid": "1920 Gauss interior times, 32 per 30-min window over 0-1800",
+  "residual_definition": "RMS((physical-time derivative minus physical Table5 RHS)/state_scale), min^-1",
+  "glucose_weight": 0.01,
+  "ode_weights": [
+    1.0,
+    1.0,
+    0.009999999776482582,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "split_sha256": "2a1b85f593928641f54929b4806dbaed4fcc825330a3505c3ee42b70060ed10a",
+  "source_20k_sha256": {
+    "0.004": "3d16f8992d9e05700a3ce3270c284f3c951cf812c9e719d14e6c8c08a2b46876",
+    "0.014": "587f364faf09d5759c2fe3e460d02bf480fdbfe0e7268b5c44533d47215b38ac"
+  },
+  "plateau_threshold_abs_k_change_per_10000_steps": 0.0001,
+  "held_out_policy": "evaluated at preset steps only; never used by loss or checkpoint selection",
+  "other_16_parameters": "fixed at truth"
+}

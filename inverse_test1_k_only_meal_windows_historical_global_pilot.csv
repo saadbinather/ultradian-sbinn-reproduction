@@ -1,0 +1,3 @@
+source,k_start,final_k,absolute_k_error_pct,direct_held_glucose_rmse_mg_dL,collocation_count,adam_warm_steps,adam_joint_steps,lbfgs_closure_calls,scipy_rollout_held_glucose_rmse_mg_dL
+notebook cell 26 historical global k-only pilot,0.014,0.003104686,62.59414457831325,18.365786,512,2000,4000,0,11.172072728934051
+notebook cell 26 historical global k-only pilot,0.004,0.000841368,89.86303614457832,18.358641,512,2000,4000,0,16.733088518170327

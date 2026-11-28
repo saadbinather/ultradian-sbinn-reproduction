@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Implementation challenges, checks, and observed outcomes.}
+\label{tab:challenges}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lll}
+\toprule
+Challenge & Correction / test & Outcome \\
+\midrule
+Reference units and initial state & Matched authors' state/meals; $G/100$ reporting & 83--188 mg/dL reference range \\
+Meal peak smoothing & Meal-aligned 30-min windows & Lower three-seed forward RMSE \\
+Negative glucose & Positive output transform & Stable inverse outputs \\
+Fixed $C_5$ bug & Trainable $C_5$; finite-difference check & Corrected 17-parameter test \\
+Imbalanced ODE losses & Reweighting and denser collocation & Fixed-true fit improved; $k$ rank mixed \\
+Direct fit can mislead & No-refit SciPy rollout & Separates curve fit from parameter fit \\
+Short schedule & Authors-style 150k continuation & $k$ error 0.047--0.245\% (one seed) \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\parbox{0.96\linewidth}{\footnotesize Outcomes describe saved synthetic experiments. The final $k$ result is a one-parameter inverse test; it does not demonstrate recovery of all 17 parameters.}
+\end{table*}

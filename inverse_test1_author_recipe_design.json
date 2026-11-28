@@ -1,0 +1,47 @@
+{
+  "source": "authors glucose_insulin.py; PyTorch port",
+  "starts": [
+    0.004,
+    0.014
+  ],
+  "seeds": [
+    20262522,
+    20262523,
+    20262524
+  ],
+  "modes": [
+    "initial-only",
+    "endpoint-assisted"
+  ],
+  "true_k": 0.0083,
+  "endpoint_time_min": 1799.0,
+  "supplied_endpoint_states_raw": [
+    49.610851816417636,
+    118.20156623436694,
+    10638.404437223324,
+    49.771859314630916,
+    49.93647785396595,
+    50.07852746429496
+  ],
+  "train_count": 288,
+  "held_count": 72,
+  "excluded_supplied_endpoint_held_count": 0,
+  "collocation_count": 1800,
+  "collocation_meal_rule": "one-sided post-meal 0.01 min instead of exact discontinuity",
+  "feature_transform": "u=.01*t; [u,sin(u),...,sin(5u)]",
+  "network": "6-128-128-128-6; SiLU/Swish; Xavier normal weights; zero biases",
+  "state_scaling": "all six raw states divided by 100; RHS(raw)/100; G scaled state is mg/dL",
+  "output_transform_initial": "z0+tanh(t)*[1,1,100,1,1,1]*network",
+  "output_transform_endpoint": "linear(z0,z1799)+tanh(t)*tanh(1799-t)*[1,1,100,1,1,1]*network",
+  "warm_loss": "0.01*MSE(glucose scaled state, training mg/dL); k frozen",
+  "joint_loss": "warm loss+sum([1,1,.01,1,1,1]*per-state ODE MSE); k and network trained",
+  "optimizer": "Adam lr=0.001, full batch, warm=700, joint=700",
+  "author_schedule": "warm=2000; joint=600000 when meal times fixed; no L-BFGS",
+  "shortcut": "700+700 instead of 2000+600000; end=1799; shift exact meal anchors to one-sided interior",
+  "k_gradient_analytic": 0.003785159671679139,
+  "k_gradient_central_difference": 0.003814697265625,
+  "k_gradient_relative_error": 0.00774310302734375,
+  "scaled_rhs_max_abs_difference": 4.76837158203125e-07,
+  "initial_network_hash": "df09bdcd7eb04869a4d4654471d31d37b2df8d21624e1f331825e2256ce42bb6",
+  "parameter_count": 34695
+}
